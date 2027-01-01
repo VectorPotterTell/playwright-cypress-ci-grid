@@ -11,6 +11,16 @@ metadata:
 
 Production GitHub platform engineering covering least-privilege workflow tokens, full-SHA action pinning, safe `pull_request` execution boundaries, CODEOWNERS/ruleset enforcement, and automated SARIF security gates.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-github.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/github/scripts/check-github.mjs --json || node "$HOME/.agents/skills/github/scripts/check-github.mjs" --json || node "%USERPROFILE%/.agents/skills/github/scripts/check-github.mjs" --json || node .claude/skills/github/scripts/check-github.mjs --json || node .cursor/skills/github/scripts/check-github.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/github/scripts/check-github.mjs`, `.claude/skills/github/scripts/check-github.mjs`, `.cursor/skills/github/scripts/check-github.mjs` and global `-g` installs at `~/.agents/skills/github/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Preventing untrusted fork script injection (`pull_request_target`, `${{ github.event.pull_request.title }}` shell interpolation)
 - Configuring GitHub branch rulesets, Merge Queue checks, `CODEOWNERS`, Dependabot, and CodeQL/SARIF uploads
 - Automating pull request verification, dependency review, and issue/release triage via GitHub CLI (`gh`) and REST/GraphQL APIs
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-github.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/github/scripts/check-github.mjs --json || node .claude/skills/github/scripts/check-github.mjs --json || node .cursor/skills/github/scripts/check-github.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/github/scripts/check-github.mjs`, `.claude/skills/github/scripts/check-github.mjs`, or `.cursor/skills/github/scripts/check-github.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -11,6 +11,16 @@ metadata:
 
 Production CI/CD pipeline design in GitHub Actions enforcing commit-SHA pinned actions, least-privilege permissions, deterministic builds, SLSA provenance attestations, and digest promotion.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-ci-cd-pipeline.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json || node "$HOME/.agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs" --json || node "%USERPROFILE%/.agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs" --json || node .claude/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json || node .cursor/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`, `.claude/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`, `.cursor/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs` and global `-g` installs at `~/.agents/skills/ci-cd-pipeline/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating supply-chain risks from mutable action tags, overly broad `GITHUB_TOKEN`, and pull-request script injection
 - Promoting a single verified, SHA-256 attested artifact across staging and production environments
 - Preventing stuck runners and concurrent deploy races with `timeout-minutes` and `concurrency` groups
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-ci-cd-pipeline.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json || node .claude/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json || node .cursor/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`, `.claude/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`, or `.cursor/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`.)*
 
 ## Architecture & Implementation Rules
 
