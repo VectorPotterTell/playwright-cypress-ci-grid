@@ -4,7 +4,7 @@ description: "Production CI/CD pipeline design in GitHub Actions enforcing commi
 license: MIT
 metadata:
   category: "CI CD Automation"
-  version: "1.3.0"
+  version: "2.4.0"
 ---
 
 # CI CD Pipeline
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating supply-chain risks from mutable action tags, overly broad `GITHUB_TOKEN`, and pull-request script injection
 - Promoting a single verified, SHA-256 attested artifact across staging and production environments
 - Preventing stuck runners and concurrent deploy races with `timeout-minutes` and `concurrency` groups
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-ci-cd-pipeline.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json || node .claude/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json || node .cursor/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`, `.claude/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`, or `.cursor/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`.)*
 
 ## Architecture & Implementation Rules
 

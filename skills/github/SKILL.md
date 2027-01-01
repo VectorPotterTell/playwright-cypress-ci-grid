@@ -4,7 +4,7 @@ description: "Production GitHub platform engineering covering least-privilege wo
 license: MIT
 metadata:
   category: "Version Control"
-  version: "1.3.0"
+  version: "2.4.0"
 ---
 
 # GitHub
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Preventing untrusted fork script injection (`pull_request_target`, `${{ github.event.pull_request.title }}` shell interpolation)
 - Configuring GitHub branch rulesets, Merge Queue checks, `CODEOWNERS`, Dependabot, and CodeQL/SARIF uploads
 - Automating pull request verification, dependency review, and issue/release triage via GitHub CLI (`gh`) and REST/GraphQL APIs
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-github.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/github/scripts/check-github.mjs --json || node .claude/skills/github/scripts/check-github.mjs --json || node .cursor/skills/github/scripts/check-github.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/github/scripts/check-github.mjs`, `.claude/skills/github/scripts/check-github.mjs`, or `.cursor/skills/github/scripts/check-github.mjs`.)*
 
 ## Architecture & Implementation Rules
 
