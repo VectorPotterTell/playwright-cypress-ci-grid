@@ -4,6 +4,7 @@
 // Repository Baseline Suite: VectorPotterTell/playwright-cypress-ci-grid (edition 3763960dd11f)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "playwright";
 const SKILL_TITLE = "Playwright";

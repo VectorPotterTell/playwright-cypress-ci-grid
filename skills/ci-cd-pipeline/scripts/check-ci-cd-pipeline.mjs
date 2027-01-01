@@ -4,6 +4,7 @@
 // Repository Baseline Suite: VectorPotterTell/playwright-cypress-ci-grid (edition 9e8086ff87d1)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "ci-cd-pipeline";
 const SKILL_TITLE = "CI CD Pipeline";
