@@ -16,10 +16,10 @@ Production GitHub platform engineering covering least-privilege workflow tokens,
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-github.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/github/scripts/check-github.mjs --json || node "$HOME/.agents/skills/github/scripts/check-github.mjs" --json || node "%USERPROFILE%/.agents/skills/github/scripts/check-github.mjs" --json || node .claude/skills/github/scripts/check-github.mjs --json || node .cursor/skills/github/scripts/check-github.mjs --json
+node .agents/skills/github/scripts/check-github.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/github/scripts/check-github.mjs`, `.claude/skills/github/scripts/check-github.mjs`, `.cursor/skills/github/scripts/check-github.mjs` and global `-g` installs at `~/.agents/skills/github/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/github/scripts/check-github.mjs --json` or `node .cursor/skills/github/scripts/check-github.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-github.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

@@ -16,10 +16,10 @@ Production CI/CD pipeline design in GitHub Actions enforcing commit-SHA pinned a
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-ci-cd-pipeline.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json || node "$HOME/.agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs" --json || node "%USERPROFILE%/.agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs" --json || node .claude/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json || node .cursor/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json
+node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`, `.claude/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`, `.cursor/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs` and global `-g` installs at `~/.agents/skills/ci-cd-pipeline/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json` or `node .cursor/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-ci-cd-pipeline.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
