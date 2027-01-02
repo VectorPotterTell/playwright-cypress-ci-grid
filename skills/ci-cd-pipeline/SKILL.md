@@ -4,7 +4,7 @@ description: "Production CI/CD pipeline design in GitHub Actions enforcing commi
 license: MIT
 metadata:
   category: "CI CD Automation"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # CI CD Pipeline

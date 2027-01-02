@@ -1,13 +1,13 @@
 {
   "name": "@vectorpottertell/playwright-cypress-ci-grid",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "Production AI coding agent skills and workspace verification rules (playwright-kit, playwright, cypress, ci-cd-pipeline, testing).",
   "scripts": {
-    "postinstall": "node skills/playwright-kit/scripts/check-playwright-kit.mjs --json",
-    "prepare": "node skills/playwright-kit/scripts/check-playwright-kit.mjs --json",
     "check": "node skills/playwright-kit/scripts/check-playwright-kit.mjs --json",
+    "check:strict": "node skills/playwright-kit/scripts/check-playwright-kit.mjs --strict",
     "test": "node skills/playwright-kit/scripts/check-playwright-kit.mjs --json"
   }
 }

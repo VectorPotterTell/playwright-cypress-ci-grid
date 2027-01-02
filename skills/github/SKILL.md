@@ -4,7 +4,7 @@ description: "Production GitHub platform engineering covering least-privilege wo
 license: MIT
 metadata:
   category: "Version Control"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # GitHub
