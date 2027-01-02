@@ -1,6 +1,6 @@
 ---
 name: github
-description: "Production GitHub platform engineering covering least-privilege workflow tokens, full-SHA action pinning, safe `pull_request` execution boundaries, CODEOWNERS/ruleset enforcement, and automated SARIF security gates."
+description: "Production GitHub platform engineering covering least-privilege workflow tokens, full-SHA action pinning, safe `pull_request` execution boundaries, CODEOWNERS/ruleset enforcement, and automated SARIF security gates. Includes bundled read-only workspace baseline inspector (`node .agents/skills/github/scripts/check-github.mjs --json`)."
 license: MIT
 metadata:
   category: "Version Control"
@@ -11,7 +11,7 @@ metadata:
 
 Production GitHub platform engineering covering least-privilege workflow tokens, full-SHA action pinning, safe `pull_request` execution boundaries, CODEOWNERS/ruleset enforcement, and automated SARIF security gates.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add VectorPotterTell/playwright-cypress-ci-grid@github -y && node .agents/skills/github/scripts/check-github.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/github/scripts/check-github.mjs`, `.cursor/skills/github/scripts/check-github.mjs`, or `.claude/skills/github/scripts/check-github.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/github/scripts/check-github.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/github/scripts/check-github.mjs --json` (or `node .cursor/skills/github/scripts/check-github.mjs --json` / `node .claude/skills/github/scripts/check-github.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/github/scripts/check-github.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

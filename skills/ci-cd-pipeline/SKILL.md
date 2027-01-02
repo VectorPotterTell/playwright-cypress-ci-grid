@@ -1,6 +1,6 @@
 ---
 name: ci-cd-pipeline
-description: "Production CI/CD pipeline design in GitHub Actions enforcing commit-SHA pinned actions, least-privilege permissions, deterministic builds, SLSA provenance attestations, and digest promotion."
+description: "Production CI/CD pipeline design in GitHub Actions enforcing commit-SHA pinned actions, least-privilege permissions, deterministic builds, SLSA provenance attestations, and digest promotion. Includes bundled read-only workspace baseline inspector (`node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json`)."
 license: MIT
 metadata:
   category: "CI CD Automation"
@@ -11,7 +11,7 @@ metadata:
 
 Production CI/CD pipeline design in GitHub Actions enforcing commit-SHA pinned actions, least-privilege permissions, deterministic builds, SLSA provenance attestations, and digest promotion.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add VectorPotterTell/playwright-cypress-ci-grid@ci-cd-pipeline -y && node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`, `.cursor/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`, or `.claude/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json` (or `node .cursor/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json` / `node .claude/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
