@@ -120,27 +120,27 @@ jobs:
 
 ## GitHub Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing GitHub modules, use the bundled read-only workspace inspector to inspect `.github/workflows/pr-security-and-merge-gate.yml`, `.github/CODEOWNERS`, `package.json`, target `*.yml, *.yaml` files, and GitHub architectural gates (`pullRequestAndMergeGroupTriggersWithEmptyRootPerms`, `dependencyReviewAndEnvBoundUntrustedMetadata`, `codeqlSarifUploadGate`, `noPullRequestTargetWithHeadCheckoutHygiene`) before modifying files:
+When implementing, refactoring, or auditing GitHub modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `.github/workflows/pr-security-and-merge-gate.yml`, `.github/CODEOWNERS`, `package.json`, target `*.yml, *.yaml` files, and GitHub architectural gates (`pullRequestAndMergeGroupTriggersWithEmptyRootPerms`, `dependencyReviewAndEnvBoundUntrustedMetadata`, `codeqlSarifUploadGate`, `noPullRequestTargetWithHeadCheckoutHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/github/scripts/check-github.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/github` or `.claude/skills/github`, run the corresponding `scripts/check-github.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/github`, `.claude/skills/github`, `.windsurf/skills/github`, or `skills/github`, replace `.agents/skills/github` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`githubPrMergeGateYamlReady`, `targetFilesFound`, `pullRequestAndMergeGroupTriggersWithEmptyRootPerms`, `dependencyReviewAndEnvBoundUntrustedMetadata`, `codeqlSarifUploadGate`, `noPullRequestTargetWithHeadCheckoutHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`githubPrMergeGateYamlReady`, `targetFilesFound`, `pullRequestAndMergeGroupTriggersWithEmptyRootPerms`, `dependencyReviewAndEnvBoundUntrustedMetadata`, `codeqlSarifUploadGate`, `noPullRequestTargetWithHeadCheckoutHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `githubPrMergeGateYamlReady`, `targetFilesFound`, `pullRequestAndMergeGroupTriggersWithEmptyRootPerms`, `dependencyReviewAndEnvBoundUntrustedMetadata`, `codeqlSarifUploadGate`, or `noPullRequestTargetWithHeadCheckoutHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved GitHub manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `.github/workflows/`, `CODEOWNERS`, Dependabot configuration, and branch ruleset triggers before modifying GitHub automation. Run `node .agents/skills/github/scripts/check-github.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/github/scripts/check-github.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `.github/workflows/`, `CODEOWNERS`, Dependabot configuration, and branch ruleset triggers before modifying GitHub automation.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/github/scripts/check-github.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/github/scripts/check-github.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

@@ -37,7 +37,7 @@ Apply this skill when working on tasks involving:
 ## Architecture & Implementation Rules
 
 ### 1. Supply-Chain Pinning, Least-Privilege Tokens & Injection Defense
-- Declare restrictive top-level `permissions: { contents: read }` and elevate individual jobs only to the exact scopes required (`id-tokens: write`, `attestations: write`).
+- Declare restrictive top-level `permissions: { contents: read }` and elevate individual jobs only to the exact scopes required (`id-token: write`, `attestations: write`).
 - Pin every third-party and first-party GitHub Action to an immutable 40-character commit SHA with a trailing version comment, and set `persist-credentials: false` on `actions/checkout`.
 - Never interpolate untrusted event context (`github.event.pull_request.title`, branch names, commit messages) directly inside `run:` shell commands; pass inputs through environment variables instead.
 
@@ -88,7 +88,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-      id-tokens: write
+      id-token: write
       attestations: write
     outputs:
       bundle_sha256: ${{ steps.digest.outputs.sha256 }}
@@ -117,27 +117,27 @@ jobs:
 
 ## CI CD Pipeline Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing CI CD Pipeline modules, use the bundled read-only workspace inspector to inspect `.github/workflows/ci-cd-release.yml`, `.github/workflows/ci.yml`, `package.json`, target `*.yml, *.yaml` files, and CI CD Pipeline architectural gates (`leastPrivilegePermissionsAndShaPinning`, `frozenLockfileAndJobTimeouts`, `oidcAttestationAndConcurrency`, `noWriteAllOrFloatingMainActionHygiene`) before modifying files:
+When implementing, refactoring, or auditing CI CD Pipeline modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `.github/workflows/ci-cd-release.yml`, `.github/workflows/ci.yml`, `package.json`, target `*.yml, *.yaml` files, and CI CD Pipeline architectural gates (`leastPrivilegePermissionsAndShaPinning`, `frozenLockfileAndJobTimeouts`, `oidcAttestationAndConcurrency`, `noWriteAllOrFloatingMainActionHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/ci-cd-pipeline` or `.claude/skills/ci-cd-pipeline`, run the corresponding `scripts/check-ci-cd-pipeline.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/ci-cd-pipeline`, `.claude/skills/ci-cd-pipeline`, `.windsurf/skills/ci-cd-pipeline`, or `skills/ci-cd-pipeline`, replace `.agents/skills/ci-cd-pipeline` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`githubWorkflowReleaseYamlReady`, `targetFilesFound`, `leastPrivilegePermissionsAndShaPinning`, `frozenLockfileAndJobTimeouts`, `oidcAttestationAndConcurrency`, `noWriteAllOrFloatingMainActionHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`githubWorkflowReleaseYamlReady`, `targetFilesFound`, `leastPrivilegePermissionsAndShaPinning`, `frozenLockfileAndJobTimeouts`, `oidcAttestationAndConcurrency`, `noWriteAllOrFloatingMainActionHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `githubWorkflowReleaseYamlReady`, `targetFilesFound`, `leastPrivilegePermissionsAndShaPinning`, `frozenLockfileAndJobTimeouts`, `oidcAttestationAndConcurrency`, or `noWriteAllOrFloatingMainActionHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved CI CD Pipeline manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `.github/workflows/*.yml` permission scopes, action SHA pins, concurrency rules, and artifact handoff digests before changing CI/CD stages. Run `node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `.github/workflows/*.yml` permission scopes, action SHA pins, concurrency rules, and artifact handoff digests before changing CI/CD stages.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
