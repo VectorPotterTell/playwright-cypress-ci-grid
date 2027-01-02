@@ -1,6 +1,6 @@
 ---
 name: github
-description: "Production GitHub platform engineering covering least-privilege workflow tokens, full-SHA action pinning, safe `pull_request` execution boundaries, CODEOWNERS/ruleset enforcement, and automated SARIF security gates (run `node .agents/skills/github/scripts/check-github.mjs --json` first to inspect workspace baseline)"
+description: "Production GitHub platform engineering covering least-privilege workflow tokens, full-SHA action pinning, safe `pull_request` execution boundaries, CODEOWNERS/ruleset enforcement, and automated SARIF security gates."
 license: MIT
 metadata:
   category: "Version Control"
@@ -11,15 +11,19 @@ metadata:
 
 Production GitHub platform engineering covering least-privilege workflow tokens, full-SHA action pinning, safe `pull_request` execution boundaries, CODEOWNERS/ruleset enforcement, and automated SARIF security gates.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-github.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add VectorPotterTell/playwright-cypress-ci-grid@github -y && node .agents/skills/github/scripts/check-github.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/github/scripts/check-github.mjs`, `.cursor/skills/github/scripts/check-github.mjs`, or `.claude/skills/github/scripts/check-github.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/github/scripts/check-github.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/github/scripts/check-github.mjs --json` or `node .cursor/skills/github/scripts/check-github.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-github.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
