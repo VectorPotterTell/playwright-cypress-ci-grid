@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (playwright-kit, playwright, cypress, ci-cd-pipeline, testing).",
+  "description": "Production AI coding agent skills and workspace verification rules (ci-cd-pipeline, cypress, github, playwright, playwright-kit).",
   "scripts": {
-    "check": "node skills/playwright-kit/scripts/check-playwright-kit.mjs --json",
-    "check:strict": "node skills/playwright-kit/scripts/check-playwright-kit.mjs --strict",
-    "test": "node skills/playwright-kit/scripts/check-playwright-kit.mjs --json"
+    "postinstall": "node skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json",
+    "prepare": "node skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json",
+    "check": "node skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json",
+    "check:strict": "node skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --strict",
+    "test": "node skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json"
   }
 }
