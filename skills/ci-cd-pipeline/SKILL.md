@@ -1,6 +1,6 @@
 ---
 name: ci-cd-pipeline
-description: "Production CI/CD pipeline design in GitHub Actions enforcing commit-SHA pinned actions, least-privilege permissions, deterministic builds, SLSA provenance attestations, and digest promotion."
+description: "Production CI/CD pipeline design in GitHub Actions enforcing commit-SHA pinned actions, least-privilege permissions, deterministic builds, SLSA provenance attestations, and digest promotion (run `node .agents/skills/ci-cd-pipeline/scripts/check-ci-cd-pipeline.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "CI CD Automation"

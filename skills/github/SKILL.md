@@ -1,6 +1,6 @@
 ---
 name: github
-description: "Production GitHub platform engineering covering least-privilege workflow tokens, full-SHA action pinning, safe `pull_request` execution boundaries, CODEOWNERS/ruleset enforcement, and automated SARIF security gates."
+description: "Production GitHub platform engineering covering least-privilege workflow tokens, full-SHA action pinning, safe `pull_request` execution boundaries, CODEOWNERS/ruleset enforcement, and automated SARIF security gates (run `node .agents/skills/github/scripts/check-github.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Version Control"
